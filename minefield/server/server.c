@@ -1629,7 +1629,7 @@ minefield_set_picoev_max_fd(PyObject *self, PyObject *args)
     int temp;
     if (!PyArg_ParseTuple(args, "i", &temp))
         return NULL;
-    if (temp <= 0) {
+    if (temp <= 0 || temp > INT_MAX - 127) {
         PyErr_SetString(PyExc_ValueError, "max_fd value out of range ");
         return NULL;
     }
